@@ -10,14 +10,17 @@ import { BASE_COLORS, type BaseColor } from "@/registry/base-colors"
 import { BASES, type Base } from "@/registry/bases"
 import { bodyFonts, fonts, headingFonts } from "@/registry/fonts"
 import { STYLES, type Style } from "@/registry/styles"
-import { THEMES, type Theme } from "@/registry/themes"
+import { THEMES as REGISTRY_THEMES } from "@/registry/themes"
+import { TOUHOU_THEMES } from "@/registry/themes-touhou"
 
 const SHADCN_VERSION = "latest"
 const DEFAULT_RADIUS_VALUE = "0.625rem"
 
+export const THEMES = [...REGISTRY_THEMES, ...TOUHOU_THEMES]
+export type Theme = (typeof THEMES)[number]
+
 export { BASES, type Base }
 export { STYLES, type Style }
-export { THEMES, type Theme }
 export { BASE_COLORS, type BaseColor }
 export { bodyFonts, headingFonts, fonts }
 export { iconLibraries, type IconLibrary, type IconLibraryName }

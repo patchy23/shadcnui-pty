@@ -12,6 +12,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider as BaseTooltipProvider } from "@/registry/bases/base/ui/tooltip"
 import { Toaster } from "@/registry/bases/radix/ui/sonner"
 import { TooltipProvider as RadixTooltipProvider } from "@/registry/bases/radix/ui/tooltip"
+import { TOUHOU_KOUMAKYOU_FONT_STYLESHEET } from "@/registry/themes-touhou"
 import { Toaster as BaseToaster } from "@/styles/base-nova/ui/toast"
 
 import "@/app/globals.css"
@@ -83,6 +84,13 @@ export default function RootLayout({
       )}
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={TOUHOU_KOUMAKYOU_FONT_STYLESHEET} />
         <script
           dangerouslySetInnerHTML={{
             __html: DOCS_SIDEBAR_SCROLL_RESTORE_SCRIPT,
