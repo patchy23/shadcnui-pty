@@ -9,9 +9,8 @@ import {
   type DesignSystemConfig,
 } from "@/registry/config"
 import {
-  TOUHOU_KOUMAKYOU_ICON_LIBRARY,
-  TOUHOU_KOUMAKYOU_THEME_CLASS,
-  TOUHOU_KOUMAKYOU_THEME_NAME,
+  getTouhouThemeOption,
+  TOUHOU_THEME_OPTIONS,
 } from "@/registry/themes-touhou"
 import { useIframeMessageListener } from "@/app/(app)/(create)/hooks/use-iframe-sync"
 import { FONTS } from "@/app/(app)/(create)/lib/fonts"
@@ -69,12 +68,10 @@ function buildThemeCssText(cssVars: RegistryThemeCssVars, pointer: boolean) {
     .join("\n")
 }
 
-function syncTouhouThemeClass(isActive: boolean) {
+function syncTouhouThemeClass(activeClass?: string) {
   const root = document.documentElement
-  if (isActive) {
-    root.classList.add(TOUHOU_KOUMAKYOU_THEME_CLASS)
-  } else {
-    root.classList.remove(TOUHOU_KOUMAKYOU_THEME_CLASS)
+  for (const option of Object.values(TOUHOU_THEME_OPTIONS)) {
+    root.classList.toggle(option.className, option.className === activeClass)
   }
 }
 
@@ -108,7 +105,7 @@ export function DesignSystemProvider({
     pointer,
     radius,
   } = searchParams
-  const isTouhouKoumakyou = theme === TOUHOU_KOUMAKYOU_THEME_NAME
+  const touhouTheme = getTouhouThemeOption(theme)
   const effectiveRadius = style === "lyra" ? "none" : radius
   const selectedFont = React.useMemo(
     () => FONTS.find((fontOption) => fontOption.value === font),
@@ -132,7 +129,7 @@ export function DesignSystemProvider({
 
     return () => {
       removeManagedBodyClasses(document.body)
-      syncTouhouThemeClass(false)
+      syncTouhouThemeClass()
       document.getElementById(THEME_STYLE_ELEMENT_ID)?.remove()
 
       if (initialFontSansRef.current) {
@@ -176,7 +173,7 @@ export function DesignSystemProvider({
   }, [style, radius, setSearchParams])
 
   React.useEffect(() => {
-    if (!isTouhouKoumakyou) {
+    if (!touhouTheme) {
       return
     }
 
@@ -185,21 +182,22 @@ export function DesignSystemProvider({
     if (style !== "nova") {
       nextParams.style = "nova"
     }
-    if (iconLibrary !== TOUHOU_KOUMAKYOU_ICON_LIBRARY) {
-      nextParams.iconLibrary = TOUHOU_KOUMAKYOU_ICON_LIBRARY
+    if (iconLibrary !== touhouTheme.iconLibrary) {
+      nextParams.iconLibrary = touhouTheme.iconLibrary
     }
-    if (chartColor !== TOUHOU_KOUMAKYOU_THEME_NAME) {
-      nextParams.chartColor = TOUHOU_KOUMAKYOU_THEME_NAME
+    if (chartColor !== theme) {
+      nextParams.chartColor = theme
     }
-    if (radius !== "default") {
-      nextParams.radius = "default"
+    if (radius !== touhouTheme.radius) {
+      nextParams.radius = touhouTheme.radius
     }
 
     if (Object.keys(nextParams).length > 0) {
       setSearchParams(nextParams)
     }
   }, [
-    isTouhouKoumakyou,
+    touhouTheme,
+    theme,
     style,
     iconLibrary,
     chartColor,
@@ -224,7 +222,7 @@ export function DesignSystemProvider({
     // The font type (sans/serif/mono) is metadata for the CLI updater.
     // Touhou applies its own font stack from the theme class, so clear inline
     // overrides that would otherwise beat the class tokens.
-    if (isTouhouKoumakyou) {
+    if (touhouTheme) {
       clearInlineFontProperties()
     } else {
       if (selectedFont) {
@@ -242,7 +240,7 @@ export function DesignSystemProvider({
       }
     }
 
-    syncTouhouThemeClass(isTouhouKoumakyou)
+    syncTouhouThemeClass(touhouTheme?.className)
     setIsReady(true)
   }, [
     style,
@@ -252,7 +250,7 @@ export function DesignSystemProvider({
     baseColor,
     selectedFont,
     selectedHeadingFont,
-    isTouhouKoumakyou,
+    touhouTheme,
   ])
 
   const registryTheme = React.useMemo(() => {
@@ -291,12 +289,12 @@ export function DesignSystemProvider({
     // The touhou class already owns the color, font, and radius tokens.
     // Only keep the pointer rule here so official :root injection cannot
     // override the class with another theme or chart color.
-    styleElement.textContent = isTouhouKoumakyou
+    styleElement.textContent = touhouTheme
       ? pointer
         ? POINTER_CURSOR_CSS
         : ""
       : buildThemeCssText(registryTheme.cssVars, pointer)
-  }, [registryTheme, pointer, isTouhouKoumakyou])
+  }, [registryTheme, pointer, touhouTheme])
 
   // Handle menu color inversion by adding/removing dark class to elements with cn-menu-target.
   // useLayoutEffect to apply classes synchronously before paint, avoiding flash.
