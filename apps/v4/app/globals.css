@@ -5,6 +5,7 @@
 @import "./theme-touhou-koumakyou.css";
 @import "./theme-touhou-eiyashou.css";
 @import "./theme-touhou-fuujinroku.css";
+@import "./theme-touhou-patchouli.css";
 
 @source "../node_modules/streamdown/dist/*.js";
 @source "../styles/base-luma/**/*.tsx";

@@ -25,6 +25,10 @@ import {
   TOUHOU_KOUMAKYOU_ICON_LIBRARY,
   TOUHOU_KOUMAKYOU_THEME_CLASS,
   TOUHOU_KOUMAKYOU_THEME_NAME,
+  TOUHOU_PATCHOULI_FONT_STYLESHEET,
+  TOUHOU_PATCHOULI_ICON_LIBRARY,
+  TOUHOU_PATCHOULI_THEME_CLASS,
+  TOUHOU_PATCHOULI_THEME_NAME,
   TOUHOU_THEMES,
 } from "./themes-touhou"
 
@@ -32,6 +36,7 @@ const appDir = join(dirname(fileURLToPath(import.meta.url)), "../app")
 const koumakyouCssPath = join(appDir, "theme-touhou-koumakyou.css")
 const eiyashouCssPath = join(appDir, "theme-touhou-eiyashou.css")
 const fuujinrokuCssPath = join(appDir, "theme-touhou-fuujinroku.css")
+const patchouliCssPath = join(appDir, "theme-touhou-patchouli.css")
 
 describe("touhou koumakyou theme", () => {
   const theme = TOUHOU_THEMES[0]
@@ -125,6 +130,7 @@ describe("touhou eiyashou and fuujinroku themes", () => {
       TOUHOU_KOUMAKYOU_THEME_NAME,
       TOUHOU_EIYASHOU_THEME_NAME,
       TOUHOU_FUUJINROKU_THEME_NAME,
+      TOUHOU_PATCHOULI_THEME_NAME,
     ])
 
     for (const name of [
@@ -259,5 +265,88 @@ describe("touhou eiyashou and fuujinroku themes", () => {
     expect(TOUHOU_FUUJINROKU_FONT_STYLESHEET).toContain("family=Noto+Serif+SC")
     expect(TOUHOU_FUUJINROKU_FONT_STYLESHEET).toContain("family=Noto+Serif+JP")
     expect(TOUHOU_FUUJINROKU_FONT_STYLESHEET).toContain("family=IBM+Plex+Mono")
+  })
+})
+
+describe("touhou patchouli theme", () => {
+  const theme = TOUHOU_THEMES.find(
+    (item) => item.name === TOUHOU_PATCHOULI_THEME_NAME
+  )
+
+  it("registers the theme as an extra without changing official themes or defaults", () => {
+    expect(DEFAULT_CONFIG.style).toBe("nova")
+    expect(DEFAULT_CONFIG.theme).toBe("neutral")
+    expect(DEFAULT_CONFIG.iconLibrary).toBe("lucide")
+    expect(theme).toBeDefined()
+    expect(
+      THEMES.some((item) => item.name === TOUHOU_PATCHOULI_THEME_NAME)
+    ).toBe(true)
+    expect(
+      OFFICIAL_THEMES.some((item) => item.name === TOUHOU_PATCHOULI_THEME_NAME)
+    ).toBe(false)
+    expect(
+      BASE_COLORS.some((item) => item.name === TOUHOU_PATCHOULI_THEME_NAME)
+    ).toBe(false)
+    expect(
+      getThemesForBaseColor("neutral").some(
+        (item) => item.name === TOUHOU_PATCHOULI_THEME_NAME
+      )
+    ).toBe(true)
+    expect(getTheme(TOUHOU_PATCHOULI_THEME_NAME)?.title).toBe("帕秋莉书库")
+    expect(getTheme(TOUHOU_KOUMAKYOU_THEME_NAME)?.title).toBe("紅魔郷")
+    expect(getTheme(TOUHOU_EIYASHOU_THEME_NAME)?.title).toBe("永夜抄")
+    expect(getTheme(TOUHOU_FUUJINROKU_THEME_NAME)?.title).toBe("風神録")
+  })
+
+  it("keeps documented preview options for class, icon library, and radius", () => {
+    expect(getTouhouThemeOption(TOUHOU_PATCHOULI_THEME_NAME)).toEqual({
+      className: TOUHOU_PATCHOULI_THEME_CLASS,
+      iconLibrary: TOUHOU_PATCHOULI_ICON_LIBRARY,
+      radius: "default",
+    })
+    expect(TOUHOU_PATCHOULI_THEME_CLASS).toBe("theme-touhou-patchouli")
+    expect(TOUHOU_PATCHOULI_ICON_LIBRARY).toBe("lucide")
+  })
+
+  it("uses the documented oklch tokens, radius, and class name", () => {
+    expect(theme).toBeDefined()
+    expect(theme?.cssVars.light.background).toBe("oklch(0.915 0.028 67.470)")
+    expect(theme?.cssVars.light.foreground).toBe("oklch(0.418 0.163 280.984)")
+    expect(theme?.cssVars.light.primary).toBe("oklch(0.418 0.163 280.984)")
+    expect(theme?.cssVars.light.accent).toBe("oklch(0.913 0.121 91.980)")
+    expect(theme?.cssVars.light.radius).toBe("0.25rem")
+    expect(theme?.cssVars.dark.background).toBe("oklch(0.000 0.000 0.000)")
+    expect(theme?.cssVars.dark.foreground).toBe("oklch(0.911 0.022 285.962)")
+    expect(theme?.cssVars.dark.primary).toBe("oklch(0.652 0.164 280.867)")
+    expect(theme?.cssVars.dark.accent).toBe("oklch(0.913 0.121 91.980)")
+    expect(theme?.cssVars.dark.border).toBe("oklch(0.911 0.022 285.962 / 48%)")
+    expect(theme?.cssVars.dark.input).toBe("oklch(0.911 0.022 285.962 / 48%)")
+    expect(theme?.cssVars.dark.ring).toBe("oklch(0.913 0.121 91.980)")
+  })
+
+  it("ships a CSS class with the same tokens and font stack", () => {
+    const css = readFileSync(patchouliCssPath, "utf8")
+
+    expect(css).toContain(".theme-touhou-patchouli")
+    expect(css).toContain(".dark .theme-touhou-patchouli")
+    expect(css).not.toContain(".theme-touhou-koumakyou")
+    expect(css).toContain(
+      '--font-sans: "BIZ UDPGothic", "Noto Sans SC", "Noto Sans JP", ui-sans-serif'
+    )
+    expect(css).toContain(
+      '--font-heading: "BIZ UDPMincho", "Noto Serif SC", "Noto Serif JP", ui-serif'
+    )
+    expect(css).toContain(
+      '--font-mono: "IBM Plex Mono", "BIZ UDPGothic", ui-monospace, monospace'
+    )
+    expect(css).toContain("--radius: 0.25rem")
+    expect(css).toContain("--background: oklch(0.915 0.028 67.470)")
+    expect(css).toContain("--background: oklch(0.000 0.000 0.000)")
+    expect(TOUHOU_PATCHOULI_FONT_STYLESHEET).toContain("family=BIZ+UDPGothic")
+    expect(TOUHOU_PATCHOULI_FONT_STYLESHEET).toContain("family=BIZ+UDPMincho")
+    expect(TOUHOU_PATCHOULI_FONT_STYLESHEET).toContain("family=Noto+Serif+SC")
+    expect(TOUHOU_PATCHOULI_FONT_STYLESHEET).toContain("family=Noto+Serif+JP")
+    expect(TOUHOU_PATCHOULI_FONT_STYLESHEET).toContain("family=Noto+Sans+SC")
+    expect(TOUHOU_PATCHOULI_FONT_STYLESHEET).toContain("family=IBM+Plex+Mono")
   })
 })
