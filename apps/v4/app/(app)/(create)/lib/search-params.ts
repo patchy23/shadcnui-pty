@@ -36,6 +36,7 @@ import {
   type StyleName,
   type ThemeName,
 } from "@/registry/config"
+import { getTouhouThemeOption } from "@/registry/themes-touhou"
 import { FONTS } from "@/app/(app)/(create)/lib/fonts"
 import { getPresetCode } from "@/app/(app)/(create)/lib/preset-code"
 import { resolvePresetOverrides } from "@/app/(app)/(create)/lib/preset-query"
@@ -242,11 +243,20 @@ export function buildPresetUrlUpdate(
   merged: DesignSystemSearchParams,
   resolvedUpdates: Partial<DesignSystemSearchParams> = {}
 ) {
-  const code = getPresetCode(merged)
+  // Extra themes are not in official PRESET_THEMES, so encode the official
+  // base color theme into the preset and keep the extra name in ?theme=.
+  const officialTheme = getTouhouThemeOption(merged.theme)
+    ? merged.baseColor
+    : merged.theme
+  const code = getPresetCode({ ...merged, theme: officialTheme })
   const rawUpdate: Record<string, unknown> = { preset: code }
 
   for (const key of DESIGN_SYSTEM_KEYS) {
     rawUpdate[key] = null
+  }
+
+  if (getTouhouThemeOption(merged.theme)) {
+    rawUpdate.theme = merged.theme
   }
 
   for (const key of NON_DESIGN_SYSTEM_KEYS) {
