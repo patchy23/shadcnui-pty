@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { getTouhouThemeOption } from "@/registry/themes-touhou"
 import { CMD_K_FORWARD_TYPE } from "@/app/(app)/(create)/components/action-menu"
 import { CreateDevtools } from "@/app/(app)/(create)/components/create-devtools"
 import {
@@ -165,6 +166,12 @@ export function Preview() {
     }
   }, [])
 
+  // Official preset codes cannot represent extra themes, so two extra themes
+  // can share the same preset and differ only in ?theme=. The iframe must
+  // remount for that change: a postMessage-only URL update can be overwritten
+  // by a later shallow write still holding the previous theme.
+  const extraTheme = getTouhouThemeOption(params.theme)?.className ?? ""
+
   const iframeSrc = React.useMemo(() => {
     // The iframe src needs to include the serialized design system params
     // for the initial load, but not be reactive to them as it would cause
@@ -176,14 +183,14 @@ export function Preview() {
       params
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.base, params.item])
+  }, [params.base, params.item, extraTheme])
 
   return (
     <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-2xl ring ring-foreground/10 md:ring-muted dark:ring-foreground/10">
       <div className="relative z-0 mx-auto flex w-full flex-1 flex-col overflow-hidden">
         <div className="absolute inset-0 bg-muted dark:bg-muted/30" />
         <iframe
-          key={params.base + params.item}
+          key={params.base + params.item + extraTheme}
           ref={iframeRef}
           src={iframeSrc}
           className="z-10 size-full flex-1"

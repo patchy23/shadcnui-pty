@@ -1,0 +1,99 @@
+/* Optional theme: 帕秋莉书库 (touhou-patchouli).
+ * Stack on official style nova. Usage: add .theme-touhou-patchouli on html;
+ * add .dark for dark mode. Do not change official default tokens.
+ */
+html.theme-touhou-patchouli,
+.theme-touhou-patchouli {
+  --font-sans: "BIZ UDPGothic", "Noto Sans SC", "Noto Sans JP", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-heading: "BIZ UDPMincho", "Noto Serif SC", "Noto Serif JP", ui-serif,
+    serif;
+  --font-mono: "IBM Plex Mono", "BIZ UDPGothic", ui-monospace, monospace;
+  --background: oklch(0.915 0.028 67.470);
+  --foreground: oklch(0.418 0.163 280.984);
+  --card: oklch(0.915 0.028 67.470);
+  --card-foreground: oklch(0.418 0.163 280.984);
+  --popover: oklch(0.915 0.028 67.470);
+  --popover-foreground: oklch(0.418 0.163 280.984);
+  --primary: oklch(0.418 0.163 280.984);
+  --primary-foreground: oklch(0.915 0.028 67.470);
+  --secondary: oklch(0.911 0.022 285.962);
+  --secondary-foreground: oklch(0.418 0.163 280.984);
+  --muted: oklch(0.911 0.022 285.962);
+  --muted-foreground: oklch(0.517 0.164 281.076);
+  --accent: oklch(0.913 0.121 91.980);
+  --accent-foreground: oklch(0.418 0.163 280.984);
+  --destructive: oklch(0.513 0.071 18.583);
+  --destructive-foreground: oklch(0.915 0.028 67.470);
+  --border: oklch(0.613 0.163 280.887);
+  --input: oklch(0.613 0.163 280.887);
+  --ring: oklch(0.418 0.163 280.984);
+  --chart-1: oklch(0.517 0.164 281.076);
+  --chart-2: oklch(0.913 0.121 91.980);
+  --chart-3: oklch(0.853 0.093 209.369);
+  --chart-4: oklch(0.827 0.089 284.276);
+  --chart-5: oklch(0.901 0.077 162.252);
+  --sidebar: oklch(0.911 0.022 285.962);
+  --sidebar-foreground: oklch(0.418 0.163 280.984);
+  --sidebar-primary: oklch(0.418 0.163 280.984);
+  --sidebar-primary-foreground: oklch(0.915 0.028 67.470);
+  --sidebar-accent: oklch(0.913 0.121 91.980);
+  --sidebar-accent-foreground: oklch(0.418 0.163 280.984);
+  --sidebar-border: oklch(0.613 0.163 280.887);
+  --sidebar-ring: oklch(0.418 0.163 280.984);
+  --radius: 0.25rem;
+  --surface: oklch(0.911 0.022 285.962);
+  --surface-foreground: oklch(0.418 0.163 280.984);
+  --code: oklch(0.911 0.022 285.962);
+  --code-foreground: oklch(0.418 0.163 280.984);
+  --code-highlight: oklch(0.924 0.027 325.796);
+  --code-number: oklch(0.517 0.164 281.076);
+  --selection: oklch(0.418 0.163 280.984);
+  --selection-foreground: oklch(0.915 0.028 67.470);
+}
+
+html.theme-touhou-patchouli.dark,
+html.dark.theme-touhou-patchouli,
+.theme-touhou-patchouli.dark,
+.dark .theme-touhou-patchouli {
+  --background: oklch(0.000 0.000 0.000);
+  --foreground: oklch(0.911 0.022 285.962);
+  --card: oklch(0.260 0.157 280.012);
+  --card-foreground: oklch(0.911 0.022 285.962);
+  --popover: oklch(0.260 0.157 280.012);
+  --popover-foreground: oklch(0.911 0.022 285.962);
+  --primary: oklch(0.652 0.164 280.867);
+  --primary-foreground: oklch(0.000 0.000 0.000);
+  --secondary: oklch(0.280 0.164 280.754);
+  --secondary-foreground: oklch(0.911 0.022 285.962);
+  --muted: oklch(0.280 0.164 280.754);
+  --muted-foreground: oklch(0.827 0.089 284.276);
+  --accent: oklch(0.913 0.121 91.980);
+  --accent-foreground: oklch(0.418 0.163 280.984);
+  --destructive: oklch(0.867 0.071 17.560);
+  --destructive-foreground: oklch(0.000 0.000 0.000);
+  --border: oklch(0.911 0.022 285.962 / 48%);
+  --input: oklch(0.911 0.022 285.962 / 48%);
+  --ring: oklch(0.913 0.121 91.980);
+  --chart-1: oklch(0.652 0.164 280.867);
+  --chart-2: oklch(0.913 0.121 91.980);
+  --chart-3: oklch(0.853 0.093 209.369);
+  --chart-4: oklch(0.827 0.089 284.276);
+  --chart-5: oklch(0.901 0.077 162.252);
+  --sidebar: oklch(0.260 0.157 280.012);
+  --sidebar-foreground: oklch(0.911 0.022 285.962);
+  --sidebar-primary: oklch(0.652 0.164 280.867);
+  --sidebar-primary-foreground: oklch(0.000 0.000 0.000);
+  --sidebar-accent: oklch(0.913 0.121 91.980);
+  --sidebar-accent-foreground: oklch(0.418 0.163 280.984);
+  --sidebar-border: oklch(0.911 0.022 285.962 / 48%);
+  --sidebar-ring: oklch(0.913 0.121 91.980);
+  --surface: oklch(0.260 0.157 280.012);
+  --surface-foreground: oklch(0.911 0.022 285.962);
+  --code: oklch(0.260 0.157 280.012);
+  --code-foreground: oklch(0.911 0.022 285.962);
+  --code-highlight: oklch(0.280 0.164 280.754);
+  --code-number: oklch(0.827 0.089 284.276);
+  --selection: oklch(0.652 0.164 280.867);
+  --selection-foreground: oklch(0.000 0.000 0.000);
+}

@@ -1,0 +1,98 @@
+/* Optional theme: 風神録 (touhou-fuujinroku).
+ * Stack on official style nova. Usage: add .theme-touhou-fuujinroku on html;
+ * add .dark for dark mode. Do not change official default tokens.
+ */
+html.theme-touhou-fuujinroku,
+.theme-touhou-fuujinroku {
+  --font-sans: "BIZ UDPGothic", "Noto Sans SC", "Noto Sans JP", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-heading: "BIZ UDPMincho", "Noto Serif SC", "Noto Serif JP", serif;
+  --font-mono: "IBM Plex Mono", "BIZ UDPGothic", ui-monospace, monospace;
+  --background: oklch(0.882 0.112 79.833);
+  --foreground: oklch(0.000 0.000 0.000);
+  --card: oklch(0.996 0.020 106.750);
+  --card-foreground: oklch(0.000 0.000 0.000);
+  --popover: oklch(0.996 0.020 106.750);
+  --popover-foreground: oklch(0.000 0.000 0.000);
+  --primary: oklch(0.447 0.099 45.440);
+  --primary-foreground: oklch(0.996 0.020 106.750);
+  --secondary: oklch(0.877 0.042 46.656);
+  --secondary-foreground: oklch(0.000 0.000 0.000);
+  --muted: oklch(0.992 0.040 107.111);
+  --muted-foreground: oklch(0.447 0.099 45.440);
+  --accent: oklch(0.983 0.029 145.354);
+  --accent-foreground: oklch(0.000 0.000 0.000);
+  --destructive: oklch(0.507 0.195 22.932);
+  --destructive-foreground: oklch(0.996 0.020 106.750);
+  --border: oklch(0.447 0.099 45.440);
+  --input: oklch(0.447 0.099 45.440);
+  --ring: oklch(0.447 0.099 45.440);
+  --chart-1: oklch(0.447 0.099 45.440);
+  --chart-2: oklch(0.827 0.169 90.459);
+  --chart-3: oklch(0.507 0.195 22.932);
+  --chart-4: oklch(0.685 0.131 109.405);
+  --chart-5: oklch(0.589 0.129 240.167);
+  --sidebar: oklch(0.877 0.042 46.656);
+  --sidebar-foreground: oklch(0.000 0.000 0.000);
+  --sidebar-primary: oklch(0.447 0.099 45.440);
+  --sidebar-primary-foreground: oklch(0.996 0.020 106.750);
+  --sidebar-accent: oklch(0.992 0.040 107.111);
+  --sidebar-accent-foreground: oklch(0.000 0.000 0.000);
+  --sidebar-border: oklch(0.447 0.099 45.440);
+  --sidebar-ring: oklch(0.447 0.099 45.440);
+  --radius: 0;
+  --surface: oklch(0.992 0.040 107.111);
+  --surface-foreground: oklch(0.000 0.000 0.000);
+  --code: oklch(0.996 0.020 106.750);
+  --code-foreground: oklch(0.000 0.000 0.000);
+  --code-highlight: oklch(0.992 0.040 107.111);
+  --code-number: oklch(0.447 0.099 45.440);
+  --selection: oklch(0.447 0.099 45.440);
+  --selection-foreground: oklch(0.996 0.020 106.750);
+}
+
+html.theme-touhou-fuujinroku.dark,
+html.dark.theme-touhou-fuujinroku,
+.theme-touhou-fuujinroku.dark,
+.dark .theme-touhou-fuujinroku {
+  --background: oklch(0.000 0.000 0.000);
+  --foreground: oklch(0.882 0.112 79.833);
+  --card: oklch(0.000 0.000 0.000);
+  --card-foreground: oklch(0.882 0.112 79.833);
+  --popover: oklch(0.000 0.000 0.000);
+  --popover-foreground: oklch(0.882 0.112 79.833);
+  --primary: oklch(0.882 0.112 79.833);
+  --primary-foreground: oklch(0.000 0.000 0.000);
+  --secondary: oklch(0.447 0.099 45.440);
+  --secondary-foreground: oklch(0.996 0.020 106.750);
+  --muted: oklch(0.447 0.099 45.440);
+  --muted-foreground: oklch(0.882 0.112 79.833);
+  --accent: oklch(0.613 0.123 90.763);
+  --accent-foreground: oklch(0.000 0.000 0.000);
+  --destructive: oklch(0.507 0.195 22.932);
+  --destructive-foreground: oklch(0.996 0.020 106.750);
+  --border: oklch(0.647 0.060 18.825);
+  --input: oklch(0.647 0.060 18.825);
+  --ring: oklch(0.827 0.169 90.459);
+  --chart-1: oklch(0.882 0.112 79.833);
+  --chart-2: oklch(0.827 0.169 90.459);
+  --chart-3: oklch(0.507 0.195 22.932);
+  --chart-4: oklch(0.685 0.131 109.405);
+  --chart-5: oklch(0.589 0.129 240.167);
+  --sidebar: oklch(0.000 0.000 0.000);
+  --sidebar-foreground: oklch(0.882 0.112 79.833);
+  --sidebar-primary: oklch(0.882 0.112 79.833);
+  --sidebar-primary-foreground: oklch(0.000 0.000 0.000);
+  --sidebar-accent: oklch(0.447 0.099 45.440);
+  --sidebar-accent-foreground: oklch(0.882 0.112 79.833);
+  --sidebar-border: oklch(0.647 0.060 18.825);
+  --sidebar-ring: oklch(0.827 0.169 90.459);
+  --surface: oklch(0.000 0.000 0.000);
+  --surface-foreground: oklch(0.882 0.112 79.833);
+  --code: oklch(0.000 0.000 0.000);
+  --code-foreground: oklch(0.882 0.112 79.833);
+  --code-highlight: oklch(0.447 0.099 45.440);
+  --code-number: oklch(0.827 0.169 90.459);
+  --selection: oklch(0.882 0.112 79.833);
+  --selection-foreground: oklch(0.000 0.000 0.000);
+}

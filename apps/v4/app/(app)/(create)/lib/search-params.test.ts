@@ -1,3 +1,4 @@
+import { decodePreset } from "shadcn/preset"
 import { describe, expect, it } from "vitest"
 
 import { DEFAULT_CONFIG } from "@/registry/config"
@@ -49,5 +50,38 @@ describe("buildPresetUrlUpdate", () => {
     )
 
     expect(update.template).toBe("vite")
+  })
+
+  it("keeps touhou themes in the theme query param and encodes an official preset theme", () => {
+    const update = buildPresetUrlUpdate({
+      ...DEFAULT_CONFIG,
+      theme: "touhou-koumakyou",
+      preset: "b0",
+      template: "next",
+      item: "preview-02",
+      size: 100,
+      custom: false,
+    })
+
+    expect(update.theme).toBe("touhou-koumakyou")
+    expect(update.style).toBeNull()
+    expect(update.preset).toBeTypeOf("string")
+
+    const decoded = decodePreset(String(update.preset))
+    expect(decoded?.theme).toBe(DEFAULT_CONFIG.baseColor)
+  })
+
+  it("clears the theme query param when returning to an official theme", () => {
+    const update = buildPresetUrlUpdate({
+      ...DEFAULT_CONFIG,
+      theme: "blue",
+      preset: "b0",
+      template: "next",
+      item: "preview-02",
+      size: 100,
+      custom: false,
+    })
+
+    expect(update.theme).toBeNull()
   })
 })

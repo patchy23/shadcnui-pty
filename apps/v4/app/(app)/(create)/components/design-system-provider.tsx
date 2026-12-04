@@ -8,6 +8,10 @@ import {
   POINTER_CURSOR_SELECTOR,
   type DesignSystemConfig,
 } from "@/registry/config"
+import {
+  getTouhouThemeOption,
+  TOUHOU_THEME_OPTIONS,
+} from "@/registry/themes-touhou"
 import { useIframeMessageListener } from "@/app/(app)/(create)/hooks/use-iframe-sync"
 import { FONTS } from "@/app/(app)/(create)/lib/fonts"
 import {
@@ -64,6 +68,20 @@ function buildThemeCssText(cssVars: RegistryThemeCssVars, pointer: boolean) {
     .join("\n")
 }
 
+function syncTouhouThemeClass(activeClass?: string) {
+  const root = document.documentElement
+  for (const option of Object.values(TOUHOU_THEME_OPTIONS)) {
+    root.classList.toggle(option.className, option.className === activeClass)
+  }
+}
+
+function clearInlineFontProperties() {
+  const rootStyle = document.documentElement.style
+  rootStyle.removeProperty("--font-sans")
+  rootStyle.removeProperty("--font-heading")
+  rootStyle.removeProperty("--font-mono")
+}
+
 export function DesignSystemProvider({
   children,
 }: {
@@ -81,11 +99,13 @@ export function DesignSystemProvider({
     fontHeading,
     baseColor,
     chartColor,
+    iconLibrary,
     menuAccent,
     menuColor,
     pointer,
     radius,
   } = searchParams
+  const touhouTheme = getTouhouThemeOption(theme)
   const effectiveRadius = style === "lyra" ? "none" : radius
   const selectedFont = React.useMemo(
     () => FONTS.find((fontOption) => fontOption.value === font),
@@ -109,6 +129,7 @@ export function DesignSystemProvider({
 
     return () => {
       removeManagedBodyClasses(document.body)
+      syncTouhouThemeClass()
       document.getElementById(THEME_STYLE_ELEMENT_ID)?.remove()
 
       if (initialFontSansRef.current) {
@@ -151,6 +172,39 @@ export function DesignSystemProvider({
     }
   }, [style, radius, setSearchParams])
 
+  React.useEffect(() => {
+    if (!touhouTheme) {
+      return
+    }
+
+    const nextParams: Partial<DesignSystemSearchParams> = {}
+
+    if (style !== "nova") {
+      nextParams.style = "nova"
+    }
+    if (iconLibrary !== touhouTheme.iconLibrary) {
+      nextParams.iconLibrary = touhouTheme.iconLibrary
+    }
+    if (chartColor !== theme) {
+      nextParams.chartColor = theme
+    }
+    if (radius !== touhouTheme.radius) {
+      nextParams.radius = touhouTheme.radius
+    }
+
+    if (Object.keys(nextParams).length > 0) {
+      setSearchParams(nextParams)
+    }
+  }, [
+    touhouTheme,
+    theme,
+    style,
+    iconLibrary,
+    chartColor,
+    radius,
+    setSearchParams,
+  ])
+
   // Use useLayoutEffect for synchronous style updates to prevent flash.
   React.useLayoutEffect(() => {
     if (!style || !theme || !font || !baseColor) {
@@ -166,20 +220,27 @@ export function DesignSystemProvider({
     // Update font.
     // Always set --font-sans for the preview so the selected font is visible.
     // The font type (sans/serif/mono) is metadata for the CLI updater.
-    if (selectedFont) {
-      document.documentElement.style.setProperty(
-        "--font-sans",
-        selectedFont.font.style.fontFamily
-      )
+    // Touhou applies its own font stack from the theme class, so clear inline
+    // overrides that would otherwise beat the class tokens.
+    if (touhouTheme) {
+      clearInlineFontProperties()
+    } else {
+      if (selectedFont) {
+        document.documentElement.style.setProperty(
+          "--font-sans",
+          selectedFont.font.style.fontFamily
+        )
+      }
+
+      if (selectedHeadingFont) {
+        document.documentElement.style.setProperty(
+          "--font-heading",
+          selectedHeadingFont.font.style.fontFamily
+        )
+      }
     }
 
-    if (selectedHeadingFont) {
-      document.documentElement.style.setProperty(
-        "--font-heading",
-        selectedHeadingFont.font.style.fontFamily
-      )
-    }
-
+    syncTouhouThemeClass(touhouTheme?.className)
     setIsReady(true)
   }, [
     style,
@@ -189,6 +250,7 @@ export function DesignSystemProvider({
     baseColor,
     selectedFont,
     selectedHeadingFont,
+    touhouTheme,
   ])
 
   const registryTheme = React.useMemo(() => {
@@ -224,8 +286,15 @@ export function DesignSystemProvider({
       document.head.appendChild(styleElement)
     }
 
-    styleElement.textContent = buildThemeCssText(registryTheme.cssVars, pointer)
-  }, [registryTheme, pointer])
+    // The touhou class already owns the color, font, and radius tokens.
+    // Only keep the pointer rule here so official :root injection cannot
+    // override the class with another theme or chart color.
+    styleElement.textContent = touhouTheme
+      ? pointer
+        ? POINTER_CURSOR_CSS
+        : ""
+      : buildThemeCssText(registryTheme.cssVars, pointer)
+  }, [registryTheme, pointer, touhouTheme])
 
   // Handle menu color inversion by adding/removing dark class to elements with cn-menu-target.
   // useLayoutEffect to apply classes synchronously before paint, avoiding flash.
