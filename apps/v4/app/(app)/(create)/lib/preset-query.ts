@@ -11,11 +11,15 @@ type SearchParamsLike = Pick<URLSearchParams, "get" | "has">
 
 export function resolvePresetOverrides(
   searchParams: SearchParamsLike,
-  decoded: Pick<PresetConfig, "theme" | "chartColor" | "fontHeading">
+  decoded: Pick<PresetConfig, "theme" | "chartColor" | "fontHeading">,
+  rawTheme?: string | null
 ) {
   const hasFontHeadingOverride = searchParams.has("fontHeading")
   const hasChartColorOverride = searchParams.has("chartColor")
-  const themeOverride = searchParams.get("theme")
+  // Prefer the nuqs-parsed theme when the hook provides one. In the preview
+  // iframe, Next.js useSearchParams can lag behind shallow history updates,
+  // and a stale ?theme= would be written back over a live extra-theme switch.
+  const themeOverride = rawTheme ?? searchParams.get("theme")
 
   const fontHeading = hasFontHeadingOverride
     ? ((searchParams.get("fontHeading") ??

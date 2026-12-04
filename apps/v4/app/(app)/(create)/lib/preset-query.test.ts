@@ -59,4 +59,32 @@ describe("resolvePresetOverrides", () => {
 
     expect(overrides.theme).toBe("neutral")
   })
+
+  it("prefers a nuqs-parsed touhou theme over a stale search param theme", () => {
+    const overrides = resolvePresetOverrides(
+      new URLSearchParams("theme=touhou-koumakyou"),
+      {
+        theme: "neutral",
+        chartColor: "neutral",
+        fontHeading: "inherit",
+      },
+      "touhou-patchouli"
+    )
+
+    expect(overrides.theme).toBe("touhou-patchouli")
+  })
+
+  it("does not keep a stale touhou search param when nuqs has an official theme", () => {
+    const overrides = resolvePresetOverrides(
+      new URLSearchParams("theme=touhou-koumakyou"),
+      {
+        theme: "neutral",
+        chartColor: "neutral",
+        fontHeading: "inherit",
+      },
+      "neutral"
+    )
+
+    expect(overrides.theme).toBe("neutral")
+  })
 })

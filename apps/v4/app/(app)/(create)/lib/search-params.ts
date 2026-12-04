@@ -221,7 +221,11 @@ function resolvePresetParams(
   if (rawParams.preset && isPresetCode(rawParams.preset)) {
     const decoded = decodePreset(rawParams.preset)
     if (decoded) {
-      const presetOverrides = resolvePresetOverrides(searchParams, decoded)
+      const presetOverrides = resolvePresetOverrides(
+        searchParams,
+        decoded,
+        rawParams.theme
+      )
       return normalizeDesignSystemParams({
         ...decoded,
         ...presetOverrides,
